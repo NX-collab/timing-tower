@@ -1,0 +1,27 @@
+{
+  "name": "TimingTower",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "TimingTowerConfig": {
+        "$path": "src/shared/Config.luau"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "TowerServer": {
+        "$path": "src/server/TowerServer.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "TowerClient": {
+          "$path": "src/client/TowerClient.client.luau"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Timing Tower</title>
+  <!-- YouTube Playables SDK (gracefully bypassed when running locally) -->
+  <script src="https://www.youtube.com/game_api/v1" async></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Timing Tower Game"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="best-pill">BEST <span id="hud-best">0</span></div>
+      </div>
+      <div class="hud-center">
+        <div id="score-display" class="score-value">0</div>
+        <div id="combo-badge" class="combo-badge hidden">PERFECT x2</div>
+      </div>
+      <div class="hud-right">
+        <button id="mute-btn" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <span id="mute-icon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Start Overlay -->
+    <div id="start-overlay" class="overlay">
+      <div class="title-card">
+        <p class="eyebrow">SKY STACK</p>
+        <h1 class="game-title">TIMING<br />TOWER</h1>
+        <p class="subtitle">Tap or press <strong>Space</strong> to drop each block.<br />Chain 5 perfect drops to expand your slab.</p>
+        <button id="start-btn" class="primary-btn" type="button">TAP TO PLAY</button>
+        <div class="best-line">Best Height: <span id="start-best">0</span></div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="result-card">
+        <p class="eyebrow">TOWER COMPLETE</p>
+        <h2 id="final-score" class="final-score">0</h2>
+        <div id="new-best-tag" class="new-best hidden">NEW BEST!</div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">BEST</span>
+            <span id="over-best" class="stat-num">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">MAX COMBO</span>
+            <span id="over-combo" class="stat-num">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">PERFECTS</span>
+            <span id="over-perfects" class="stat-num">0</span>
+          </div>
+        </div>
+        <button id="restart-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+        <p class="hint">Tap anywhere or press Space</p>
+      </div>
+    </div>
+
+    <!-- Pause Overlay (for YouTube Playables lifecycle) -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="result-card">
+        <h2 class="pause-title">PAUSED</h2>
+        <button id="resume-btn" class="primary-btn" type="button">RESUME</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
