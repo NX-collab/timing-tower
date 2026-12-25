@@ -390,7 +390,7 @@ function triggerGameOver() {
     bestScore = score;
     ytBridge.saveBestScore(bestScore);
   }
-  ytBridge.sendScore(score);
+  ytBridge.sendScore(bestScore);
 
   finalScoreEl.textContent = String(score);
   overBest.textContent = String(bestScore);
