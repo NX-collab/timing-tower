@@ -1,0 +1,39 @@
+name: Build Release Artifacts (YouTube ZIP & Roblox RBXLX)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package YouTube Playables ZIP
+        run: |
+          mkdir -p dist
+          (cd youtube && zip -r ../dist/timing-tower-youtube.zip index.html style.css game.js audio.js yt-sdk.js)
+          ls -lh dist/timing-tower-youtube.zip
+
+      - name: Install Rojo and build Roblox RBXLX
+        run: |
+          curl -sL https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip -o /tmp/rojo.zip
+          unzip -o /tmp/rojo.zip -d /tmp/rojo-bin
+          chmod +x /tmp/rojo-bin/rojo
+          /tmp/rojo-bin/rojo build roblox/default.project.json -o dist/TimingTower.rbxlx
+          ls -lh dist/TimingTower.rbxlx
+
+      - name: Upload YouTube Playables ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: timing-tower-youtube-zip
+          path: dist/timing-tower-youtube.zip
+
+      - name: Upload Roblox RBXLX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: timing-tower-roblox-rbxlx
+          path: dist/TimingTower.rbxlx
