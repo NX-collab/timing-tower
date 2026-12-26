@@ -40,7 +40,7 @@ flowchart LR
 | **YouTube** | HTML5 game + SDK + Local playtest + Live HTTPS preview | ✅ Done | [#5](https://github.com/NX-collab/timing-tower/issues/5) |
 | **Roblox** | Luau core (multiplayer lanes, DataStore, HUD) + Rojo `.rbxlx` + Local playtest | ✅ Done | [#6](https://github.com/NX-collab/timing-tower/issues/6) |
 | **Both** | Automated CI builds (`timing-tower-youtube.zip` & `TimingTower.rbxlx`) | ✅ Done | [#4](https://github.com/NX-collab/timing-tower/issues/4) |
-| **Both** | Storefront art generated (`1:1`, `16:9`, `9:16`) — awaiting final review | 🟡 Ready for Review | [#3](https://github.com/NX-collab/timing-tower/issues/3) |
+| **Both** | Storefront art (`1:1`, `16:9`, `9:16`) — approved | ✅ Done | [#3](https://github.com/NX-collab/timing-tower/issues/3) |
 | **YouTube** | Portal onboarding submitted — waiting on YouTube Playables review | 🟡 Waiting on Review | [#1](https://github.com/NX-collab/timing-tower/issues/1) |
 | **Roblox** | Published in Playtesters mode; verified on web + iPhone. Waiting out new-creator period → release publicly ~**Mon Dec 28, 1:30 PM PST** | 🟡 Waiting Period | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
 
