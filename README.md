@@ -29,7 +29,7 @@ flowchart LR
 
     subgraph RBX["Roblox Track"]
         direction LR
-        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["✅ Studio Playtest Passed"]:::done --> R4["🟡 Publish + DataStore API"]:::next --> R5["⬜ Public Launch (Web & Mobile)"]:::todo
+        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["✅ Studio Playtest Passed"]:::done --> R4["✅ Published (Playtesters) + iPhone Tested"]:::done --> R5["🟡 Go Public ~Dec 28 (Web & Mobile)"]:::next
     end
 ```
 
@@ -42,9 +42,10 @@ flowchart LR
 | **Both** | Automated CI builds (`timing-tower-youtube.zip` & `TimingTower.rbxlx`) | ✅ Done | [#4](https://github.com/NX-collab/timing-tower/issues/4) |
 | **Both** | Storefront art generated (`1:1`, `16:9`, `9:16`) — awaiting final review | 🟡 Ready for Review | [#3](https://github.com/NX-collab/timing-tower/issues/3) |
 | **YouTube** | Portal onboarding submitted — waiting on YouTube Playables review | 🟡 Waiting on Review | [#1](https://github.com/NX-collab/timing-tower/issues/1) |
-| **Roblox** | Publish to Roblox, enable API Services, Maturity & Public (Web + Mobile) | 🟡 In Progress | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
+| **Roblox** | Published in Playtesters mode; verified on web + iPhone. Waiting out new-creator period → release publicly ~**Mon Dec 28, 1:30 PM PST** | 🟡 Waiting Period | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
 
 ### Quick Links
+- **Roblox Game:** https://www.roblox.com/games/99283550639120 (Playtesters only until public release)
 - **Playable Web Link (for YouTube form & testing):** https://nx-collab.github.io/timing-tower/
 - **Download Latest Built ZIP & `.rbxlx`:** [GitHub Actions → Build Release Artifacts](https://github.com/NX-collab/timing-tower/actions/workflows/build-artifacts.yml)
 - **Visual Milestone Progress Bar:** [MVP: Public Launch (YouTube + Roblox)](https://github.com/NX-collab/timing-tower/milestone/1)
