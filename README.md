@@ -29,7 +29,7 @@ flowchart LR
 
     subgraph RBX["Roblox Track"]
         direction LR
-        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["🟡 Studio Local Playtest"]:::next --> R4["⬜ Publish + DataStore API"]:::todo --> R5["⬜ Public Launch"]:::todo
+        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["✅ Studio Playtest Passed"]:::done --> R4["🟡 Publish + DataStore API"]:::next --> R5["⬜ Public Launch (Web & Mobile)"]:::todo
     end
 ```
 
@@ -38,11 +38,11 @@ flowchart LR
 | Track | Milestone Step | Status | Tracking Issue |
 |---|---|---|---|
 | **YouTube** | HTML5 game + SDK + Local playtest + Live HTTPS preview | ✅ Done | [#5](https://github.com/NX-collab/timing-tower/issues/5) |
-| **Roblox** | Luau core (multiplayer lanes, DataStore, HUD) + Rojo `.rbxlx` | ✅ Done | [#6](https://github.com/NX-collab/timing-tower/issues/6) |
+| **Roblox** | Luau core (multiplayer lanes, DataStore, HUD) + Rojo `.rbxlx` + Local playtest | ✅ Done | [#6](https://github.com/NX-collab/timing-tower/issues/6) |
 | **Both** | Automated CI builds (`timing-tower-youtube.zip` & `TimingTower.rbxlx`) | ✅ Done | [#4](https://github.com/NX-collab/timing-tower/issues/4) |
 | **Both** | Storefront art generated (`1:1`, `16:9`, `9:16`) — awaiting final review | 🟡 Ready for Review | [#3](https://github.com/NX-collab/timing-tower/issues/3) |
-| **YouTube** | Portal onboarding, Test Suite, IARC rating & public launch | 🟡 In Progress | [#1](https://github.com/NX-collab/timing-tower/issues/1) |
-| **Roblox** | Roblox Studio playtest, Publish to Roblox, API Services & Public | 🟡 Up Next | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
+| **YouTube** | Portal onboarding submitted — waiting on YouTube Playables review | 🟡 Waiting on Review | [#1](https://github.com/NX-collab/timing-tower/issues/1) |
+| **Roblox** | Publish to Roblox, enable API Services, Maturity & Public (Web + Mobile) | 🟡 In Progress | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
 
 ### Quick Links
 - **Playable Web Link (for YouTube form & testing):** https://nx-collab.github.io/timing-tower/
