@@ -3,6 +3,7 @@
 ![Timing Tower Key Art](./assets/thumbnail-16x9.jpg)
 
 [![Play Live Preview](https://img.shields.io/badge/Play_Live-GitHub_Pages-22c55e?style=for-the-badge&logo=youtube&logoColor=white)](https://nx-collab.github.io/timing-tower/)
+[![Play on Roblox](https://img.shields.io/badge/Play_on-Roblox-000000?style=for-the-badge&logo=roblox&logoColor=white)](https://www.roblox.com/games/99283550639120)
 [![MVP Milestone](https://img.shields.io/github/milestones/progress-percent/NX-collab/timing-tower/1?style=for-the-badge&label=MVP%20Progress&color=7c3aed)](https://github.com/NX-collab/timing-tower/milestone/1)
 [![Build Artifacts](https://github.com/NX-collab/timing-tower/actions/workflows/build-artifacts.yml/badge.svg)](https://github.com/NX-collab/timing-tower/actions/workflows/build-artifacts.yml)
 [![Deploy Pages](https://github.com/NX-collab/timing-tower/actions/workflows/pages.yml/badge.svg)](https://github.com/NX-collab/timing-tower/actions/workflows/pages.yml)
@@ -48,6 +49,7 @@ flowchart LR
 - **Roblox Game:** https://www.roblox.com/games/99283550639120 — 🎉 **Public**
 - **Playable Web Link (for YouTube form & testing):** https://nx-collab.github.io/timing-tower/
 - **Download Latest Built ZIP & `.rbxlx`:** [GitHub Actions → Build Release Artifacts](https://github.com/NX-collab/timing-tower/actions/workflows/build-artifacts.yml)
+- **Roblox Creator Hub (manage game):** https://create.roblox.com/dashboard/creations/experiences/10795286578/overview
 - **Visual Milestone Progress Bar:** [MVP: Public Launch (YouTube + Roblox)](https://github.com/NX-collab/timing-tower/milestone/1)
 
 ---
