@@ -29,7 +29,7 @@ flowchart LR
 
     subgraph RBX["Roblox Track"]
         direction LR
-        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["✅ Studio Playtest Passed"]:::done --> R4["✅ Published (Playtesters) + iPhone Tested"]:::done --> R5["🟡 Go Public ~Dec 28 (Web & Mobile)"]:::next
+        R1["✅ Luau Core Built"]:::done --> R2["✅ Rojo .rbxlx Built"]:::done --> R3["✅ Studio Playtest Passed"]:::done --> R4["✅ Published (Playtesters) + iPhone Tested"]:::done --> R5["✅ PUBLIC on Roblox (Web & Mobile)"]:::done
     end
 ```
 
@@ -42,10 +42,10 @@ flowchart LR
 | **Both** | Automated CI builds (`timing-tower-youtube.zip` & `TimingTower.rbxlx`) | ✅ Done | [#4](https://github.com/NX-collab/timing-tower/issues/4) |
 | **Both** | Storefront art (`1:1`, `16:9`, `9:16`) — approved | ✅ Done | [#3](https://github.com/NX-collab/timing-tower/issues/3) |
 | **YouTube** | Portal onboarding submitted — waiting on YouTube Playables review | 🟡 Waiting on Review | [#1](https://github.com/NX-collab/timing-tower/issues/1) |
-| **Roblox** | Published in Playtesters mode; verified on web + iPhone. Waiting out new-creator period → release publicly ~**Mon Dec 28, 1:30 PM PST** | 🟡 Waiting Period | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
+| **Roblox** | 🎉 **Public** on Roblox (web + mobile) since Dec 28, 2026 — https://www.roblox.com/games/99283550639120 | ✅ Done | [#2](https://github.com/NX-collab/timing-tower/issues/2) |
 
 ### Quick Links
-- **Roblox Game:** https://www.roblox.com/games/99283550639120 (Playtesters only until public release)
+- **Roblox Game:** https://www.roblox.com/games/99283550639120 — 🎉 **Public**
 - **Playable Web Link (for YouTube form & testing):** https://nx-collab.github.io/timing-tower/
 - **Download Latest Built ZIP & `.rbxlx`:** [GitHub Actions → Build Release Artifacts](https://github.com/NX-collab/timing-tower/actions/workflows/build-artifacts.yml)
 - **Visual Milestone Progress Bar:** [MVP: Public Launch (YouTube + Roblox)](https://github.com/NX-collab/timing-tower/milestone/1)
