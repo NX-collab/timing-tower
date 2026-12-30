@@ -14,6 +14,9 @@ class SoundFX {
   constructor() {
     this.ctx = null;
     this.enabled = true;
+    this.platformAudio = true; // YouTube-level audio setting (always wins)
+    this.userAudio = true; // In-game toggle (web only)
+    this.paused = false;
   }
 
   unlock() {
@@ -21,13 +24,39 @@ class SoundFX {
       const Ctx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new Ctx();
     }
-    if (this.ctx && this.ctx.state === "suspended") {
+    if (this.ctx && this.ctx.state === "suspended" && !this.paused) {
       this.ctx.resume().catch(() => {});
     }
   }
 
   setEnabled(flag) {
-    this.enabled = Boolean(flag);
+    this.userAudio = Boolean(flag);
+    this._apply();
+  }
+
+  setPlatformAudio(flag) {
+    this.platformAudio = Boolean(flag);
+    this._apply();
+  }
+
+  _apply() {
+    this.enabled = this.platformAudio && this.userAudio && !this.paused;
+  }
+
+  pause() {
+    this.paused = true;
+    this._apply();
+    if (this.ctx && this.ctx.state === "running") {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  resume() {
+    this.paused = false;
+    this._apply();
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
   }
 
   playPlace() {

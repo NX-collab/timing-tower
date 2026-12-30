@@ -77,6 +77,8 @@ let height = window.innerHeight;
 let dpr = Math.min(window.devicePixelRatio || 1, 2);
 let lastTime = performance.now();
 let firstFrameSignaled = false;
+let sdkPaused = false; // true between ytgame onPause and onResume: ALL execution stops
+let rafId = 0;
 let gameOverCooldown = 0;
 
 function initStars() {
@@ -652,15 +654,18 @@ function loop(now) {
 
   if (!firstFrameSignaled) {
     firstFrameSignaled = true;
-    ytBridge.firstFrameReady();
+    // Menu is now on screen and interactive.
     ytBridge.gameReady();
   }
 
-  requestAnimationFrame(loop);
+  if (!sdkPaused) {
+    rafId = requestAnimationFrame(loop);
+  }
 }
 
 // Input handlers
 function handleAction(e) {
+  if (sdkPaused) return;
   if (e && e.target && e.target.closest && e.target.closest("#mute-btn")) {
     return;
   }
@@ -695,7 +700,7 @@ gameoverOverlay.addEventListener("pointerdown", (e) => {
 });
 
 resumeBtn.addEventListener("click", () => {
-  if (state === "paused") {
+  if (state === "paused" && !sdkPaused) {
     state = "playing";
     pauseOverlay.classList.add("hidden");
     lastTime = performance.now();
@@ -712,6 +717,7 @@ muteBtn.addEventListener("click", (e) => {
 window.addEventListener("keydown", (e) => {
   if (e.code === "Space" || e.code === "Enter") {
     e.preventDefault();
+    if (sdkPaused) return;
     if (state === "paused") {
       state = "playing";
       pauseOverlay.classList.add("hidden");
@@ -726,37 +732,50 @@ window.addEventListener("resize", resize);
 
 // YouTube Playables lifecycle hooks
 ytBridge.onAudioEnabledChange((enabled) => {
-  sfx.setEnabled(enabled);
-  muteIcon.textContent = enabled ? "🔊" : "🔇";
+  // YouTube mute always wins over any in-game control.
+  sfx.setPlatformAudio(enabled);
+  muteIcon.textContent = sfx.enabled ? "🔊" : "🔇";
 });
 
 ytBridge.onPause(() => {
+  // Playables rule: stop game loop, rendering, audio and input until onResume.
+  sdkPaused = true;
+  if (rafId) cancelAnimationFrame(rafId);
+  rafId = 0;
+  sfx.pause();
   if (state === "playing") {
+    // Keep the player's run safe; they tap RESUME when they come back.
     state = "paused";
     pauseOverlay.classList.remove("hidden");
   }
 });
 
 ytBridge.onResume(() => {
-  if (state === "paused") {
-    state = "playing";
-    pauseOverlay.classList.add("hidden");
-    lastTime = performance.now();
-  }
+  if (!sdkPaused) return;
+  sdkPaused = false;
+  sfx.resume();
+  lastTime = performance.now();
+  if (!rafId) rafId = requestAnimationFrame(loop);
 });
 
 // Boot
 async function init() {
   initStars();
   resize();
-  const audioOn = ytBridge.isAudioEnabled();
-  sfx.setEnabled(audioOn);
-  muteIcon.textContent = audioOn ? "🔊" : "🔇";
+  // Loading has started and the canvas background is visible.
+  ytBridge.firstFrameReady();
+
+  if (ytBridge.isYouTube()) {
+    // YouTube provides its own mute button; don't show a look-alike next to it.
+    muteBtn.classList.add("hidden");
+  }
+  sfx.setPlatformAudio(ytBridge.isAudioEnabled());
+  muteIcon.textContent = sfx.enabled ? "🔊" : "🔇";
 
   bestScore = await ytBridge.loadBestScore();
   resetTower();
   updateHud();
-  requestAnimationFrame(loop);
+  rafId = requestAnimationFrame(loop);
 }
 
 init();

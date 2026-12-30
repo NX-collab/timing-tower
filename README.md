@@ -25,7 +25,7 @@ flowchart LR
 
     subgraph YT["YouTube Playables Track"]
         direction LR
-        Y1["✅ HTML5 + SDK Built"]:::done --> Y2["✅ Local Test Passed"]:::done --> Y3["✅ Live Pages + ZIP Ready"]:::done --> Y4["🟡 Onboarding & Test Suite"]:::next --> Y5["⬜ Portal Review & Publish"]:::todo
+        Y1["✅ HTML5 + SDK Built"]:::done --> Y2["✅ Local Test Passed"]:::done --> Y3["✅ Live Pages + ZIP Ready"]:::done --> Y4["🟡 Playables-Compliant ✅ · Waiting on Google Access"]:::next --> Y5["⬜ Portal Review & Publish"]:::todo
     end
 
     subgraph RBX["Roblox Track"]

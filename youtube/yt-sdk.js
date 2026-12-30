@@ -9,6 +9,8 @@ function getSDK() {
   return typeof window !== "undefined" && window.ytgame ? window.ytgame : null;
 }
 
+let loadCompleted = false;
+
 export const ytBridge = {
   isYouTube() {
     const sdk = getSDK();
@@ -83,17 +85,21 @@ export const ytBridge = {
 
   async loadBestScore() {
     const sdk = getSDK();
-    if (sdk?.game?.loadData) {
+    // Inside YouTube, cloud save (loadData/saveData) is the ONLY allowed storage.
+    if (this.isYouTube() && sdk?.game?.loadData) {
       try {
         const raw = await sdk.game.loadData();
+        loadCompleted = true;
         if (raw) {
           const parsed = JSON.parse(raw);
           if (typeof parsed.best === "number") return parsed.best;
         }
       } catch {
-        // Fall through to localStorage
+        // Corrupt/old save data must never crash the game.
       }
+      return 0;
     }
+    loadCompleted = true;
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -107,19 +113,22 @@ export const ytBridge = {
   },
 
   async saveBestScore(best) {
+    // Playables rule: saveData must only be called after loadData has completed.
+    if (!loadCompleted) return;
     const payload = JSON.stringify({ best: Math.max(0, Math.floor(best)) });
+    const sdk = getSDK();
+    if (this.isYouTube() && sdk?.game?.saveData) {
+      try {
+        await sdk.game.saveData(payload);
+      } catch {
+        // Ignore SDK save errors
+      }
+      return;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, payload);
     } catch {
       // Ignore storage errors
-    }
-    const sdk = getSDK();
-    if (sdk?.game?.saveData) {
-      try {
-        await sdk.game.saveData(payload);
-      } catch {
-        // Ignore SDK errors outside YouTube
-      }
     }
   },
 };
